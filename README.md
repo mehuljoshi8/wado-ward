@@ -4,7 +4,6 @@ Scan your clothes, keep them in an online closet, and dress a mannequin, from an
 
 - `web/` is the web app (Vite, React, TypeScript). It deploys to Vercel.
 - `supabase/` holds the database schema. Sign-in, garment data and garment images live in Supabase.
-- `ios/` is the original on-device iPhone prototype, kept for reference.
 
 ## How it works
 - **Sign in:** Supabase email magic link. Each user sees only their own closet (row-level security).
@@ -46,8 +45,7 @@ npm test                     # unit tests
 Every push to `main` redeploys automatically.
 
 ## Known limits
-- You pick the garment kind yourself. The iPhone app guessed it with Apple's Vision labels,
-  and the browser has nothing built in to replace that.
+- You pick the garment kind yourself. The browser has nothing built in to guess it.
 - `@imgly/background-removal` is AGPL-3.0 licensed. That is fine for a personal or open-source
   project. A closed-source commercial product would need IMG.LY's commercial license or
   another way to remove backgrounds.
