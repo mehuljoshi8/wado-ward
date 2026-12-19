@@ -1,0 +1,47 @@
+name: WadoWard
+options:
+  bundleIdPrefix: com.wadoward
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  WadoWard:
+    type: application
+    platform: iOS
+    sources:
+      - WadoWard
+    info:
+      path: WadoWard/Info.plist
+      properties:
+        CFBundleDisplayName: Wado Ward
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: Wado Ward uses the camera to scan your clothes.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wadoward.app
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  WadoWardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - WadoWardTests
+    dependencies:
+      - target: WadoWard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wadoward.app.tests
+        SWIFT_VERSION: "5.0"
+schemes:
+  WadoWard:
+    build:
+      targets:
+        WadoWard: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - WadoWardTests
