@@ -52,3 +52,9 @@ Every push to `main` redeploys automatically.
   project. A closed-source commercial product would need IMG.LY's commercial license or
   another way to remove backgrounds.
 - The mannequin is a flat 2D dress-up, not a 3D body fit.
+
+## Current deployment
+- **Hosting:** Vercel project `wado-ward` (root directory `web`). Every push to `main` redeploys.
+- **Database and sign-in:** Supabase project `wado-ward` (`sxbqhhxmetrwhsndrxuj`). The schema in `supabase/migrations` is applied.
+- **Vercel env vars:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Production and Preview). Both are safe in a browser.
+- **After each new Vercel URL:** add it to Supabase under Authentication, then URL Configuration (Site URL and Redirect URLs).
